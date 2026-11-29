@@ -4,8 +4,8 @@
 CPP      = g++.exe
 CC       = gcc.exe
 WINDRES  = windres.exe
-OBJ      = ../core/jalur.o ../core/journal.o ../core/outcome.o ../core/player.o ../core/util.o ../data/aksi_umum.o
-LINKOBJ  = ../core/jalur.o ../core/journal.o ../core/outcome.o ../core/player.o ../core/util.o ../data/aksi_umum.o
+OBJ      = ../core/aksi_registry.o ../core/aksi_umum.o ../core/jalur.o ../core/journal.o ../core/main.o ../core/outcome.o ../core/player.o ../core/util.o
+LINKOBJ  = ../core/aksi_registry.o ../core/aksi_umum.o ../core/jalur.o ../core/journal.o ../core/main.o ../core/outcome.o ../core/player.o ../core/util.o
 LIBS     = -L"C:/Users/DENA/OneDrive/Desktop/Dev-Cpp/MinGW64/lib" -L"C:/Users/DENA/OneDrive/Desktop/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc -mwindows
 INCS     = -I"C:/Users/DENA/OneDrive/Desktop/Dev-Cpp/MinGW64/include" -I"C:/Users/DENA/OneDrive/Desktop/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Users/DENA/OneDrive/Desktop/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
 CXXINCS  = -I"C:/Users/DENA/OneDrive/Desktop/Dev-Cpp/MinGW64/include" -I"C:/Users/DENA/OneDrive/Desktop/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Users/DENA/OneDrive/Desktop/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/Users/DENA/OneDrive/Desktop/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
@@ -24,11 +24,20 @@ clean: clean-custom
 $(BIN): $(OBJ)
 	$(CC) $(LINKOBJ) -o $(BIN) $(LIBS)
 
+../core/aksi_registry.o: ../core/aksi_registry.c
+	$(CC) -c ../core/aksi_registry.c -o ../core/aksi_registry.o $(CFLAGS)
+
+../core/aksi_umum.o: ../core/aksi_umum.c
+	$(CC) -c ../core/aksi_umum.c -o ../core/aksi_umum.o $(CFLAGS)
+
 ../core/jalur.o: ../core/jalur.c
 	$(CC) -c ../core/jalur.c -o ../core/jalur.o $(CFLAGS)
 
 ../core/journal.o: ../core/journal.c
 	$(CC) -c ../core/journal.c -o ../core/journal.o $(CFLAGS)
+
+../core/main.o: ../core/main.c
+	$(CC) -c ../core/main.c -o ../core/main.o $(CFLAGS)
 
 ../core/outcome.o: ../core/outcome.c
 	$(CC) -c ../core/outcome.c -o ../core/outcome.o $(CFLAGS)
@@ -38,6 +47,3 @@ $(BIN): $(OBJ)
 
 ../core/util.o: ../core/util.c
 	$(CC) -c ../core/util.c -o ../core/util.o $(CFLAGS)
-
-../data/aksi_umum.o: ../data/aksi_umum.c
-	$(CC) -c ../data/aksi_umum.c -o ../data/aksi_umum.o $(CFLAGS)
