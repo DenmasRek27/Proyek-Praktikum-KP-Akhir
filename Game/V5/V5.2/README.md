@@ -1,4 +1,4 @@
-# Kisah di Tanah Perbatasan - V5
+# Syntax Odyssey - Version 5 Fix 2
 
 ## Cara build
 **Windows (jendela buku):** pasang MinGW-w64, lalu jalankan `build.bat` (atau `make`) -> `kisah.exe`.
