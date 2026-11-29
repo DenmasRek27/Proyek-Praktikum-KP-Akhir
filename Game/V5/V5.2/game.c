@@ -28,7 +28,7 @@ enum { SP_LANJUT = 1, SP_PASAR, SP_TAS, SP_KEMBALI, SP_AMAN,
 enum { K_NORMAL, K_TERLUKA, K_SAKIT, K_KESULITAN };
 
 /* ---------- Data tetap ---------- */
-static const char *LBL[JUMLAH_STAT] = { "Kesehatan", "Mental", "emas", "Reputasi" };
+static const char *LBL[JUMLAH_STAT] = { "Kesehatan", "Mental", "Emas", "Reputasi" };
 static const int HARGA_UPGRADE[3] = { 15, 30, 50 };
 static const char *LOKASI[LOK_JUMLAH] = { "hutan", "jalan desa", "tepi sungai", "gerbang kota" };
 static const char *MUSUH_NAMA[3] = { "Serigala Lapar", "Bandit Jalanan", "Beruang Hutan" };

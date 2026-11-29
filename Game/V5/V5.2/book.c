@@ -132,7 +132,7 @@ static void spawnCards(void) {
     for (i = 0; i < n; i++) {
         Card *c = &cd[i];
         c->opt  = i < show ? first + i : -1;
-        c->txt  = i < show ? opts[first + i].label : "Lihat pilihan lainnya...";
+        c->txt  = i < show ? opts[first + i].label : "Lihat pilihan lainnya..";
         c->vibe = i < show ? opts[first + i].vibe : VIBE_LAIN;
         c->tx = (float)((W - (n * ccw + (n - 1) * GAP)) / 2 + i * (ccw + GAP));
         c->ty = CARD_Y; c->x = c->tx; c->y = 720; c->a = 0; c->ta = 1;
@@ -234,8 +234,8 @@ static void draw(HDC dc) {
         SetDCPenColor(dc, RGB(20, 12, 8));
         RoundRect(dc, W / 2 - w / 2, 120, W / 2 + w / 2, 500, 12, 12);
         if (phase == PH_COVER) {
-            txt(dc, fText, RGB(230, 200, 140), 0, 250, W, 330, "KISAH DI TANAH PERBATASAN", -1, DT_CENTER | DT_SINGLELINE);
-            txt(dc, fArt, RGB(200, 170, 120), 0, 400, W, 440, "[ klik untuk membuka buku ]", -1, DT_CENTER | DT_SINGLELINE);
+            txt(dc, fText, RGB(230, 200, 140), 0, 250, W, 330, "Syntax Odyssey", -1, DT_CENTER | DT_SINGLELINE);
+            txt(dc, fArt, RGB(200, 170, 120), 0, 400, W, 440, "[ Buka buku ]", -1, DT_CENTER | DT_SINGLELINE);
         }
     } else {
         snprintf(buf, sizeof buf, "Umur %d | Hari %d/5 | %s | Kes %d  Men %d  Emas %dg  Rep %d | Karma %d | Energi %d/%d",
@@ -347,11 +347,11 @@ int WINAPI WinMain(HINSTANCE hi, HINSTANCE hp, LPSTR cl, int sw) {
         cPaper[k] = (float)((BG_PAPER[BG_PERBATASAN] >> (8 * k)) & 255);
     }
     memset(&wc, 0, sizeof wc);
-    wc.lpfnWndProc = proc; wc.hInstance = hi; wc.lpszClassName = "KisahV5";
+    wc.lpfnWndProc = proc; wc.hInstance = hi; wc.lpszClassName = "Build 5 Fix 2";
     wc.hCursor = LoadCursor(NULL, IDC_ARROW);
     RegisterClassA(&wc);
     AdjustWindowRect(&r, st, FALSE);
-    h = CreateWindowA("KisahV5", "Kisah di Tanah Perbatasan", st, CW_USEDEFAULT, CW_USEDEFAULT,
+    h = CreateWindowA("Build 5 Fix 2", "Syntax Odyssey", st, CW_USEDEFAULT, CW_USEDEFAULT,
                       r.right - r.left, r.bottom - r.top, NULL, NULL, hi, NULL);
     ShowWindow(h, sw);
     while (GetMessage(&msg, NULL, 0, 0)) { TranslateMessage(&msg); DispatchMessage(&msg); }

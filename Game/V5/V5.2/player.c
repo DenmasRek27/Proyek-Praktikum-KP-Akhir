@@ -22,10 +22,10 @@ void inisialisasiPlayer(Player *p) {
     int i;
     memset(p, 0, sizeof *p);
     for (i = 0; i < JUMLAH_EQ; i++) p->levelEq[i] = -1;
-    p->stat[STAT_KESEHATAN] = 70;
-    p->stat[STAT_MENTAL] = 60;
-    p->stat[STAT_KEKAYAAN] = 30;
-    p->stat[STAT_REPUTASI] = 20;
+    p->stat[STAT_KESEHATAN] = 50;
+    p->stat[STAT_MENTAL] = 50;
+    p->stat[STAT_KEKAYAAN] = 10;
+    p->stat[STAT_REPUTASI] = 10;
     p->energiMaks = p->energi = ENERGI_AWAL;
     p->umur = 1;
 }
