@@ -1,0 +1,85 @@
+# Project: SO-DEBUG
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = ../src/action.o ../src/aksi_acak.o ../src/aksi_akar.o ../src/aksi_kantong.o ../src/aksi_karma.o ../src/aksi_kertas.o ../src/aksi_langkah.o ../src/aksi_lentera.o ../src/aksi_pedang.o ../src/aksi_registry.o ../src/aksi_umum.o ../src/combat.o ../src/ending.o ../src/game.o ../src/jalur.o ../src/main.o ../src/outcome.o ../src/player.o ../src/shop.o ../src/util.o
+LINKOBJ  = ../src/action.o ../src/aksi_acak.o ../src/aksi_akar.o ../src/aksi_kantong.o ../src/aksi_karma.o ../src/aksi_kertas.o ../src/aksi_langkah.o ../src/aksi_lentera.o ../src/aksi_pedang.o ../src/aksi_registry.o ../src/aksi_umum.o ../src/combat.o ../src/ending.o ../src/game.o ../src/jalur.o ../src/main.o ../src/outcome.o ../src/player.o ../src/shop.o ../src/util.o
+LIBS     = -L"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib" -static-libstdc++ -static-libgcc -mwindows
+INCS     = -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/include" -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib/gcc/x86_64-w64-mingw32/16.2.0/include"
+CXXINCS  = -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/include" -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib/gcc/x86_64-w64-mingw32/16.2.0/include" -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++"
+BIN      = SO-DEBUG.exe
+CXXFLAGS = $(CXXINCS) 
+CFLAGS   = $(INCS) 
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+../src/action.o: ../src/action.c
+	$(CC) -c ../src/action.c -o ../src/action.o $(CFLAGS)
+
+../src/aksi_acak.o: ../src/aksi_acak.c
+	$(CC) -c ../src/aksi_acak.c -o ../src/aksi_acak.o $(CFLAGS)
+
+../src/aksi_akar.o: ../src/aksi_akar.c
+	$(CC) -c ../src/aksi_akar.c -o ../src/aksi_akar.o $(CFLAGS)
+
+../src/aksi_kantong.o: ../src/aksi_kantong.c
+	$(CC) -c ../src/aksi_kantong.c -o ../src/aksi_kantong.o $(CFLAGS)
+
+../src/aksi_karma.o: ../src/aksi_karma.c
+	$(CC) -c ../src/aksi_karma.c -o ../src/aksi_karma.o $(CFLAGS)
+
+../src/aksi_kertas.o: ../src/aksi_kertas.c
+	$(CC) -c ../src/aksi_kertas.c -o ../src/aksi_kertas.o $(CFLAGS)
+
+../src/aksi_langkah.o: ../src/aksi_langkah.c
+	$(CC) -c ../src/aksi_langkah.c -o ../src/aksi_langkah.o $(CFLAGS)
+
+../src/aksi_lentera.o: ../src/aksi_lentera.c
+	$(CC) -c ../src/aksi_lentera.c -o ../src/aksi_lentera.o $(CFLAGS)
+
+../src/aksi_pedang.o: ../src/aksi_pedang.c
+	$(CC) -c ../src/aksi_pedang.c -o ../src/aksi_pedang.o $(CFLAGS)
+
+../src/aksi_registry.o: ../src/aksi_registry.c
+	$(CC) -c ../src/aksi_registry.c -o ../src/aksi_registry.o $(CFLAGS)
+
+../src/aksi_umum.o: ../src/aksi_umum.c
+	$(CC) -c ../src/aksi_umum.c -o ../src/aksi_umum.o $(CFLAGS)
+
+../src/combat.o: ../src/combat.c
+	$(CC) -c ../src/combat.c -o ../src/combat.o $(CFLAGS)
+
+../src/ending.o: ../src/ending.c
+	$(CC) -c ../src/ending.c -o ../src/ending.o $(CFLAGS)
+
+../src/game.o: ../src/game.c
+	$(CC) -c ../src/game.c -o ../src/game.o $(CFLAGS)
+
+../src/jalur.o: ../src/jalur.c
+	$(CC) -c ../src/jalur.c -o ../src/jalur.o $(CFLAGS)
+
+../src/main.o: ../src/main.c
+	$(CC) -c ../src/main.c -o ../src/main.o $(CFLAGS)
+
+../src/outcome.o: ../src/outcome.c
+	$(CC) -c ../src/outcome.c -o ../src/outcome.o $(CFLAGS)
+
+../src/player.o: ../src/player.c
+	$(CC) -c ../src/player.c -o ../src/player.o $(CFLAGS)
+
+../src/shop.o: ../src/shop.c
+	$(CC) -c ../src/shop.c -o ../src/shop.o $(CFLAGS)
+
+../src/util.o: ../src/util.c
+	$(CC) -c ../src/util.c -o ../src/util.o $(CFLAGS)
