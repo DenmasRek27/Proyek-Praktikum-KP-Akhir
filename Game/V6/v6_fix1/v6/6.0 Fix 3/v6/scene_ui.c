@@ -343,7 +343,7 @@ void title_draw(void) {
     actor_draw(&tHero);
     fx_draw_particles();
     ui_title("SYNTAX", VW / 2, 30, 3, (Color){214, 206, 224, 255}, (Color){70, 50, 100, 255});
-    ui_title("ODYSSES", VW / 2, 66, 4, C_GOLD, (Color){150, 40, 50, 255});
+    ui_title("ODYSSEY", VW / 2, 66, 4, C_GOLD, (Color){150, 40, 50, 255});
     if (tcontrols) {
         static const char *ln[] = {"Panah / W A S D   : pindah pilihan", "Enter / Z / Spasi  : konfirmasi, lewati teks",
                                    "Esc / X            : kembali, atau jeda", "F11                : layar penuh"};
@@ -362,6 +362,6 @@ void title_draw(void) {
             }
         }
     }
-    ui_text_center("Panah/WASD: pilih    Enter/Z: konfirmasi    F11: layar penuh", VW / 2, 344, ui_fs(), C_DIM);
+    ui_text_center("Panah/WASD: pilih		Enter/Z: konfirmasi		F11: layar penuh		0.6.0 dev-build", VW / 2, 344, ui_fs(), C_DIM);
     if (tfade > 0) DrawRectangle(0, 0, VW, VH, Fade(BLACK, tfade));
 }

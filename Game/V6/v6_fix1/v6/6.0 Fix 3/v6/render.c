@@ -8,7 +8,7 @@ static RenderTexture2D g_rt;
 
 void render_init(void) {
     SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_VSYNC_HINT);
-    InitWindow(1280, 720, "Kisah di Tanah Perbatasan");
+    InitWindow(1280, 720, "SYNTAX ODYSSEY");
     SetWindowMinSize(640, 360);
     SetExitKey(KEY_NULL);                 /* Esc dipakai untuk kembali/jeda, bukan keluar */
     SetTargetFPS(60);

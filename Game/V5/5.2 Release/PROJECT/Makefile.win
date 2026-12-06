@@ -1,0 +1,121 @@
+# Project: SO
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = ../src/action.o ../src/aksi_acak.o ../src/aksi_akar.o ../src/aksi_kantong.o ../src/aksi_kertas.o ../src/aksi_langkah.o ../src/aksi_lentera.o ../src/aksi_pedang.o ../src/aksi_registry.o ../src/aksi_umum.o ../src/combat.o ../src/ending.o ../src/game.o ../src/item.o ../src/jalur.o ../src/journal.o ../src/main.o ../src/outcome.o ../src/player.o ../src/shop.o ../src/story.o ../src/util.o ../src/validasi.o ../src/gfx/animation.o ../src/gfx/audio.o ../src/gfx/battle_ui.o ../src/gfx/fx.o ../src/gfx/gfx_bridge.o ../src/gfx/journal_ui.o ../src/gfx/render.o ../src/gfx/scene_ui.o ../src/gfx/ui.o
+LINKOBJ  = ../src/action.o ../src/aksi_acak.o ../src/aksi_akar.o ../src/aksi_kantong.o ../src/aksi_kertas.o ../src/aksi_langkah.o ../src/aksi_lentera.o ../src/aksi_pedang.o ../src/aksi_registry.o ../src/aksi_umum.o ../src/combat.o ../src/ending.o ../src/game.o ../src/item.o ../src/jalur.o ../src/journal.o ../src/main.o ../src/outcome.o ../src/player.o ../src/shop.o ../src/story.o ../src/util.o ../src/validasi.o ../src/gfx/animation.o ../src/gfx/audio.o ../src/gfx/battle_ui.o ../src/gfx/fx.o ../src/gfx/gfx_bridge.o ../src/gfx/journal_ui.o ../src/gfx/render.o ../src/gfx/scene_ui.o ../src/gfx/ui.o
+LIBS     = -L"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib" -static-libstdc++ -static-libgcc -L"C:/Users/DENA/DRs-Little-Corner/1School/2-Selasa-Praktikum Konsep Pemrograman/Proyek akhir(12)/working-directory/Game/V5/5.2 Release/src/gfx" -L"C:/Users/DENA/DRs-Little-Corner/1School/2-Selasa-Praktikum Konsep Pemrograman/Proyek akhir(12)/working-directory/Game/V5/5.2 Release/src" -mwindows -lraylib -lopengl32 -lgdi32 -lwinmm -lpthread
+INCS     = -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/include" -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib/gcc/x86_64-w64-mingw32/16.2.0/include" -I"C:/Users/DENA/DRs-Little-Corner/1School/2-Selasa-Praktikum Konsep Pemrograman/Proyek akhir(12)/working-directory/Game/V5/5.2 Release/src"
+CXXINCS  = -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/include" -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib/gcc/x86_64-w64-mingw32/16.2.0/include" -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++" -I"C:/Users/DENA/DRs-Little-Corner/1School/2-Selasa-Praktikum Konsep Pemrograman/Proyek akhir(12)/working-directory/Game/V5/5.2 Release/src"
+BIN      = SO.exe
+CXXFLAGS = $(CXXINCS) 
+CFLAGS   = $(INCS) -std=c99 -DGFX
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+../src/action.o: ../src/action.c
+	$(CC) -c ../src/action.c -o ../src/action.o $(CFLAGS)
+
+../src/aksi_acak.o: ../src/aksi_acak.c
+	$(CC) -c ../src/aksi_acak.c -o ../src/aksi_acak.o $(CFLAGS)
+
+../src/aksi_akar.o: ../src/aksi_akar.c
+	$(CC) -c ../src/aksi_akar.c -o ../src/aksi_akar.o $(CFLAGS)
+
+../src/aksi_kantong.o: ../src/aksi_kantong.c
+	$(CC) -c ../src/aksi_kantong.c -o ../src/aksi_kantong.o $(CFLAGS)
+
+../src/aksi_kertas.o: ../src/aksi_kertas.c
+	$(CC) -c ../src/aksi_kertas.c -o ../src/aksi_kertas.o $(CFLAGS)
+
+../src/aksi_langkah.o: ../src/aksi_langkah.c
+	$(CC) -c ../src/aksi_langkah.c -o ../src/aksi_langkah.o $(CFLAGS)
+
+../src/aksi_lentera.o: ../src/aksi_lentera.c
+	$(CC) -c ../src/aksi_lentera.c -o ../src/aksi_lentera.o $(CFLAGS)
+
+../src/aksi_pedang.o: ../src/aksi_pedang.c
+	$(CC) -c ../src/aksi_pedang.c -o ../src/aksi_pedang.o $(CFLAGS)
+
+../src/aksi_registry.o: ../src/aksi_registry.c
+	$(CC) -c ../src/aksi_registry.c -o ../src/aksi_registry.o $(CFLAGS)
+
+../src/aksi_umum.o: ../src/aksi_umum.c
+	$(CC) -c ../src/aksi_umum.c -o ../src/aksi_umum.o $(CFLAGS)
+
+../src/combat.o: ../src/combat.c
+	$(CC) -c ../src/combat.c -o ../src/combat.o $(CFLAGS)
+
+../src/ending.o: ../src/ending.c
+	$(CC) -c ../src/ending.c -o ../src/ending.o $(CFLAGS)
+
+../src/game.o: ../src/game.c
+	$(CC) -c ../src/game.c -o ../src/game.o $(CFLAGS)
+
+../src/item.o: ../src/item.c
+	$(CC) -c ../src/item.c -o ../src/item.o $(CFLAGS)
+
+../src/jalur.o: ../src/jalur.c
+	$(CC) -c ../src/jalur.c -o ../src/jalur.o $(CFLAGS)
+
+../src/journal.o: ../src/journal.c
+	$(CC) -c ../src/journal.c -o ../src/journal.o $(CFLAGS)
+
+../src/main.o: ../src/main.c
+	$(CC) -c ../src/main.c -o ../src/main.o $(CFLAGS)
+
+../src/outcome.o: ../src/outcome.c
+	$(CC) -c ../src/outcome.c -o ../src/outcome.o $(CFLAGS)
+
+../src/player.o: ../src/player.c
+	$(CC) -c ../src/player.c -o ../src/player.o $(CFLAGS)
+
+../src/shop.o: ../src/shop.c
+	$(CC) -c ../src/shop.c -o ../src/shop.o $(CFLAGS)
+
+../src/story.o: ../src/story.c
+	$(CC) -c ../src/story.c -o ../src/story.o $(CFLAGS)
+
+../src/util.o: ../src/util.c
+	$(CC) -c ../src/util.c -o ../src/util.o $(CFLAGS)
+
+../src/validasi.o: ../src/validasi.c
+	$(CC) -c ../src/validasi.c -o ../src/validasi.o $(CFLAGS)
+
+../src/gfx/animation.o: ../src/gfx/animation.c
+	$(CC) -c ../src/gfx/animation.c -o ../src/gfx/animation.o $(CFLAGS)
+
+../src/gfx/audio.o: ../src/gfx/audio.c
+	$(CC) -c ../src/gfx/audio.c -o ../src/gfx/audio.o $(CFLAGS)
+
+../src/gfx/battle_ui.o: ../src/gfx/battle_ui.c
+	$(CC) -c ../src/gfx/battle_ui.c -o ../src/gfx/battle_ui.o $(CFLAGS)
+
+../src/gfx/fx.o: ../src/gfx/fx.c
+	$(CC) -c ../src/gfx/fx.c -o ../src/gfx/fx.o $(CFLAGS)
+
+../src/gfx/gfx_bridge.o: ../src/gfx/gfx_bridge.c
+	$(CC) -c ../src/gfx/gfx_bridge.c -o ../src/gfx/gfx_bridge.o $(CFLAGS)
+
+../src/gfx/journal_ui.o: ../src/gfx/journal_ui.c
+	$(CC) -c ../src/gfx/journal_ui.c -o ../src/gfx/journal_ui.o $(CFLAGS)
+
+../src/gfx/render.o: ../src/gfx/render.c
+	$(CC) -c ../src/gfx/render.c -o ../src/gfx/render.o $(CFLAGS)
+
+../src/gfx/scene_ui.o: ../src/gfx/scene_ui.c
+	$(CC) -c ../src/gfx/scene_ui.c -o ../src/gfx/scene_ui.o $(CFLAGS)
+
+../src/gfx/ui.o: ../src/gfx/ui.c
+	$(CC) -c ../src/gfx/ui.c -o ../src/gfx/ui.o $(CFLAGS)
