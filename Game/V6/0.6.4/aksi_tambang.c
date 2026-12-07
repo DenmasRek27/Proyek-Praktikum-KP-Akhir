@@ -1,0 +1,83 @@
+#include "aksi.h"
+#include "aksi_makro.h"
+
+/* Jalur Tambang: mulut tambang tua -> lorong bersama penambang -> galian dan gudang milikku. (FLG_TAMBANG1..3)
+ * Poin jalur juga bertambah tiap aksi menggali di tambang (shop.c: bukaTambang). Ending: Penambang Tanah Perbatasan. */
+
+const Aksi AKSI_TAMBANG[] = {
+ AKC(900, INDUK_PAGI, JALUR_TAMBANG, 11, VIBE_KERJA, BG_RERUNTUHAN,
+     "menghampiri mulut tambang tua di kaki bukit.",
+     "Debu bijih menempel di lantai dan di wajah orang-orang yang keluar masuk. Tak seorang pun tampak bosan."),
+ AK1(901, 900, JALUR_TAMBANG, 11, 1, VIBE_KERJA, BG_RERUNTUHAN, STAT_KEKAYAAN, 3, 7,
+     "memilah kerikil dari tumpukan sisa galian.",
+     "Di antara kerikil abu-abu, kadang ada yang berkilau. Aku belajar membedakannya lewat sentuhan."),
+ AK2(902, 900, JALUR_TAMBANG, 11, 1, VIBE_TENANG, BG_RERUNTUHAN, STAT_MENTAL, 1, 3, STAT_REPUTASI, 1, 3,
+     "mendengarkan para penambang menyebut nama-nama batu.",
+     "Besi, baja, tembaga, permata: mereka menyebutnya seperti menyebut nama anak sendiri."),
+ AKM(903, 900, JALUR_TAMBANG, 4, 11, 2, M_PASTI, VIBE_KERJA, BG_RERUNTUHAN, 0, 0, 0, L_NONE,
+     -1, FLG_TAMBANG1, FLG_TAMBANG1,
+     FX2(STAT_KEKAYAAN, 4, 4, STAT_MENTAL, 2, 2), FXN,
+     "meminta penambang tua itu mengajariku memegang beliung.",
+     "Pegangan yang salah membuat bahuku sakit seminggu. Pegangan yang benar membuat batu menurut."),
+
+ AKM(904, INDUK_PAGI, JALUR_TAMBANG, 0, 16, 0, M_CERITA, VIBE_KERJA, BG_RERUNTUHAN, 0, 0, 0, L_NONE,
+     FLG_TAMBANG1, -1, -1, FXN, FXN,
+     "menyusuri lorong dangkal tambang bersama para penambang.",
+     "Obor-obor kecil berderet di dinding. Aku mengikuti irama ayunan mereka sampai tanganku hafal sendiri."),
+ AK2(905, 904, JALUR_TAMBANG, 16, 1, VIBE_KERJA, BG_RERUNTUHAN, STAT_KEKAYAAN, 5, 10, STAT_MENTAL, -1, -1,
+     "mengangkut karung bijih ke tempat penimbangan.",
+     "Karungnya lebih berat setiap kali kuangkat. Timbangannya tidak pernah berbohong, sayangnya."),
+ AKR(906, 904, JALUR_TAMBANG, 16, 2, VIBE_WASPADA, BG_RERUNTUHAN,
+     STAT_KEKAYAAN, 8, 16, STAT_REPUTASI, 1, 3, STAT_KESEHATAN, -5, STAT_MENTAL, -3,
+     "menggali kantong bijih di dinding yang retak.",
+     "Dindingnya berbunyi. Entah ia mau memberi, entah ia mau runtuh."),
+ AKM(907, 904, JALUR_TAMBANG, 5, 16, 2, M_RISIKO, VIBE_KERJA, BG_RERUNTUHAN, 0, 0, 0, L_NONE,
+     FLG_TAMBANG1, FLG_TAMBANG2, FLG_TAMBANG2,
+     FX2(STAT_KEKAYAAN, 6, 10, STAT_REPUTASI, 4, 7), BD2(STAT_KESEHATAN, -6, STAT_MENTAL, -4),
+     "menopang lorong yang hampir runtuh bersama para penambang.",
+     "Balok demi balok kami pasang sambil menahan napas. Saat debunya reda, tak seorang pun mau bicara lebih dulu."),
+
+ AKM(908, INDUK_PAGI, JALUR_TAMBANG, 0, 46, 0, M_CERITA, VIBE_KERJA, BG_RERUNTUHAN, 0, 0, 0, L_NONE,
+     FLG_TAMBANG2, -1, -1, FXN, FXN,
+     "mengunjungi galian dan gudang bijih milikku.",
+     "Peti-peti bijih tersusun sampai langit-langit, masing-masing dengan label tulisan tanganku."),
+ AK2(909, 908, JALUR_TAMBANG, 46, 1, VIBE_KERJA, BG_RERUNTUHAN, STAT_KEKAYAAN, 7, 14, STAT_MENTAL, -1, -1,
+     "memeriksa catatan hasil galian dan harga bijih.",
+     "Satu angka yang meleset bisa membuatku terjaga semalaman. Aku memeriksanya tiga kali."),
+ AKE(910, 908, JALUR_TAMBANG, 46, 2, VIBE_TARUNG, BG_RERUNTUHAN, 25, STAT_KEKAYAAN, 6, 12,
+     "mengawasi kereta bijih turun ke desa.",
+     "Roda kereta berderak di jalan berbatu. Perampok bukan satu-satunya yang kutakutkan: aku juga takut harga turun."),
+ AKM(911, 908, JALUR_TAMBANG, 5, 46, 2, M_RISIKO, VIBE_KERJA, BG_RERUNTUHAN, 0, 0, 0, L_NONE,
+     FLG_TAMBANG2, FLG_TAMBANG3, FLG_TAMBANG3,
+     FX2(STAT_KEKAYAAN, 10, 18, STAT_REPUTASI, 4, 8), BD2(STAT_KEKAYAAN, -8, STAT_MENTAL, -4),
+     "membuka urat bijih baru dengan seluruh modalku.",
+     "Aku menaruh semuanya pada satu lorong. Jika ini gagal, tidak ada yang bisa kusalahkan selain diriku sendiri."),
+
+/* ---- Konten tambahan: aksi lanjutan, Hari Acak, dan sub-kejadian bertema tambang (bobot mengikuti flag + poin jalur) ---- */
+ AKM(912, 904, JALUR_TAMBANG, 2, 16, 2, M_NORMAL, VIBE_KERJA, BG_RERUNTUHAN, 0, 30, 0, L_NONE, -1, -1, -1,
+     FX2(STAT_KEKAYAAN, 6, 12, STAT_MENTAL, -2, -2), FXN,
+     "mencatat harga bijih di tiga pasar sebelum menjual galian.",
+     "Harga di pasar timur lebih tinggi, tapi ongkos jalannya menggerogoti selisihnya. Aku menghitung sampai ketemu angka terbaik."),
+ AKM(913, INDUK_ACAK, JALUR_TAMBANG, 0, 16, 0, M_CERITA, VIBE_KERJA, BG_RERUNTUHAN, 0, 0, 0, L_NONE,
+     FLG_TAMBANG1, -1, -1, FXN, FXN,
+     "didatangi tengkulak yang menawar bijihku murah.",
+     "Seorang tengkulak berdiri di gudangku dan menyebut harga yang jauh di bawah harga pasar."),
+ AKR(914, 913, JALUR_TAMBANG, 16, 0, VIBE_WASPADA, BG_RERUNTUHAN, STAT_KEKAYAAN, 5, 10, STAT_REPUTASI, 1, 3, STAT_REPUTASI, -4, STAT_MENTAL, -2,
+     "menawar balik sampai ia mundur.",
+     "Ia berhitung dengan jarinya, lalu menyebut angka yang jauh lebih sopan."),
+ AK2(915, 913, JALUR_TAMBANG, 16, 0, VIBE_LAIN, BG_RERUNTUHAN, STAT_KEKAYAAN, 3, 5, STAT_REPUTASI, -2, -2,
+     "menjual cepat demi ongkos kerja.",
+     "Uangnya cukup untuk menggaji dua orang, tapi tidak cukup untuk membuatku tenang."),
+ AKM(916, INDUK_SUB, JALUR_TAMBANG, 0, 16, 0, M_CERITA, VIBE_KERJA, BG_RERUNTUHAN, 0, 0, 0, L_NONE,
+     FLG_TAMBANG1, -1, -1, FXN, FXN,
+     "mendengar bunyi retakan dari langit-langit lorong.",
+     "Debu halus berjatuhan dari langit-langit lorong. Para penambang lain mulai bergeser mundur."),
+ AKR(917, 916, JALUR_TAMBANG, 16, 1, VIBE_WASPADA, BG_RERUNTUHAN, STAT_REPUTASI, 5, 9, STAT_KEKAYAAN, 3, 6, STAT_KESEHATAN, -6, STAT_MENTAL, -3,
+     "menopang atapnya dengan kayu seadanya.",
+     "Kayunya berderit, tapi bertahan. Orang-orang menatapku seperti tidak percaya."),
+ AKC(918, 916, JALUR_NONE, 16, VIBE_WASPADA, BG_RERUNTUHAN,
+     "mundur dan meninggalkan lorong itu.",
+     "Lorong itu tetap berdiri, dan aku tak pernah tahu apakah keputusanku benar.")
+};
+
+const int JUMLAH_AKSI_TAMBANG = (int)(sizeof AKSI_TAMBANG / sizeof AKSI_TAMBANG[0]);

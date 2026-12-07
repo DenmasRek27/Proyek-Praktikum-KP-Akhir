@@ -1,0 +1,121 @@
+# Project: SO
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = ../action.o ../aksi_acak.o ../aksi_akar.o ../aksi_kantong.o ../aksi_karma.o ../aksi_kertas.o ../aksi_langkah.o ../aksi_lentera.o ../aksi_pedang.o ../aksi_registry.o ../aksi_tambang.o ../aksi_umum.o ../animation.o ../audio.o ../battle_ui.o ../chronicle.o ../combat.o ../ending.o ../fx.o ../game.o ../gfx_bridge.o ../jalur.o ../journal.o ../journal_ui.o ../main.o ../outcome.o ../player.o ../render.o ../scene_ui.o ../shop.o ../ui.o ../util.o
+LINKOBJ  = ../action.o ../aksi_acak.o ../aksi_akar.o ../aksi_kantong.o ../aksi_karma.o ../aksi_kertas.o ../aksi_langkah.o ../aksi_lentera.o ../aksi_pedang.o ../aksi_registry.o ../aksi_tambang.o ../aksi_umum.o ../animation.o ../audio.o ../battle_ui.o ../chronicle.o ../combat.o ../ending.o ../fx.o ../game.o ../gfx_bridge.o ../jalur.o ../journal.o ../journal_ui.o ../main.o ../outcome.o ../player.o ../render.o ../scene_ui.o ../shop.o ../ui.o ../util.o
+LIBS     = -L"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib" -static-libstdc++ -static-libgcc -mwindows -lraylib -lopengl32 -lgdi32 -lwinmm -lpthread
+INCS     = -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/include" -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib/gcc/x86_64-w64-mingw32/16.2.0/include"
+CXXINCS  = -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/include" -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib/gcc/x86_64-w64-mingw32/16.2.0/include" -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++"
+BIN      = SO.exe
+CXXFLAGS = $(CXXINCS) 
+CFLAGS   = $(INCS) -std=c99 -DGFX
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+../action.o: ../action.c
+	$(CC) -c ../action.c -o ../action.o $(CFLAGS)
+
+../aksi_acak.o: ../aksi_acak.c
+	$(CC) -c ../aksi_acak.c -o ../aksi_acak.o $(CFLAGS)
+
+../aksi_akar.o: ../aksi_akar.c
+	$(CC) -c ../aksi_akar.c -o ../aksi_akar.o $(CFLAGS)
+
+../aksi_kantong.o: ../aksi_kantong.c
+	$(CC) -c ../aksi_kantong.c -o ../aksi_kantong.o $(CFLAGS)
+
+../aksi_karma.o: ../aksi_karma.c
+	$(CC) -c ../aksi_karma.c -o ../aksi_karma.o $(CFLAGS)
+
+../aksi_kertas.o: ../aksi_kertas.c
+	$(CC) -c ../aksi_kertas.c -o ../aksi_kertas.o $(CFLAGS)
+
+../aksi_langkah.o: ../aksi_langkah.c
+	$(CC) -c ../aksi_langkah.c -o ../aksi_langkah.o $(CFLAGS)
+
+../aksi_lentera.o: ../aksi_lentera.c
+	$(CC) -c ../aksi_lentera.c -o ../aksi_lentera.o $(CFLAGS)
+
+../aksi_pedang.o: ../aksi_pedang.c
+	$(CC) -c ../aksi_pedang.c -o ../aksi_pedang.o $(CFLAGS)
+
+../aksi_registry.o: ../aksi_registry.c
+	$(CC) -c ../aksi_registry.c -o ../aksi_registry.o $(CFLAGS)
+
+../aksi_tambang.o: ../aksi_tambang.c
+	$(CC) -c ../aksi_tambang.c -o ../aksi_tambang.o $(CFLAGS)
+
+../aksi_umum.o: ../aksi_umum.c
+	$(CC) -c ../aksi_umum.c -o ../aksi_umum.o $(CFLAGS)
+
+../animation.o: ../animation.c
+	$(CC) -c ../animation.c -o ../animation.o $(CFLAGS)
+
+../audio.o: ../audio.c
+	$(CC) -c ../audio.c -o ../audio.o $(CFLAGS)
+
+../battle_ui.o: ../battle_ui.c
+	$(CC) -c ../battle_ui.c -o ../battle_ui.o $(CFLAGS)
+
+../chronicle.o: ../chronicle.c
+	$(CC) -c ../chronicle.c -o ../chronicle.o $(CFLAGS)
+
+../combat.o: ../combat.c
+	$(CC) -c ../combat.c -o ../combat.o $(CFLAGS)
+
+../ending.o: ../ending.c
+	$(CC) -c ../ending.c -o ../ending.o $(CFLAGS)
+
+../fx.o: ../fx.c
+	$(CC) -c ../fx.c -o ../fx.o $(CFLAGS)
+
+../game.o: ../game.c
+	$(CC) -c ../game.c -o ../game.o $(CFLAGS)
+
+../gfx_bridge.o: ../gfx_bridge.c
+	$(CC) -c ../gfx_bridge.c -o ../gfx_bridge.o $(CFLAGS)
+
+../jalur.o: ../jalur.c
+	$(CC) -c ../jalur.c -o ../jalur.o $(CFLAGS)
+
+../journal.o: ../journal.c
+	$(CC) -c ../journal.c -o ../journal.o $(CFLAGS)
+
+../journal_ui.o: ../journal_ui.c
+	$(CC) -c ../journal_ui.c -o ../journal_ui.o $(CFLAGS)
+
+../main.o: ../main.c
+	$(CC) -c ../main.c -o ../main.o $(CFLAGS)
+
+../outcome.o: ../outcome.c
+	$(CC) -c ../outcome.c -o ../outcome.o $(CFLAGS)
+
+../player.o: ../player.c
+	$(CC) -c ../player.c -o ../player.o $(CFLAGS)
+
+../render.o: ../render.c
+	$(CC) -c ../render.c -o ../render.o $(CFLAGS)
+
+../scene_ui.o: ../scene_ui.c
+	$(CC) -c ../scene_ui.c -o ../scene_ui.o $(CFLAGS)
+
+../shop.o: ../shop.c
+	$(CC) -c ../shop.c -o ../shop.o $(CFLAGS)
+
+../ui.o: ../ui.c
+	$(CC) -c ../ui.c -o ../ui.o $(CFLAGS)
+
+../util.o: ../util.c
+	$(CC) -c ../util.c -o ../util.o $(CFLAGS)
