@@ -10,7 +10,7 @@ const char *NAMA_EQ[JUMLAH_EQ] = { "Pedang", "Baju Zirah", "Amulet Keberuntungan
 const char *NAMA_BAHAN[JUMLAH_EQ] = { "Bijih Besi", "Bijih Baja", "Batu Permata", "Bijih Tembaga" };
 /* Harga dasar ore (dulu 5 untuk semua). Makin langka makin mahal: Permata > Baja > Besi > Tembaga. */
 const int HARGA_BAHAN[JUMLAH_EQ] = { 9, 11, 15, 7 };
-const char *NAMA_CUACA[JUMLAH_CUACA] = { "Cerah", "Gerimis", "Berkabut", "Berangin", "Dingin menusuk", "Terik" };
+const char *NAMA_CUACA[JUMLAH_CUACA] = { "CCerah", "Gerimis", "Berkabut", "Berangin", "Dingin menusuk", "Siang yang terik" };
 const int HARGA_RAMUAN[JUMLAH_RAMUAN] = { 6, 8, 8, 7, 7 };
 const int CUACA_BOBOT[JUMLAH_CUACA] = { 30, 15, 10, 15, 15, 15 };
 const int CUACA_HARGA[JUMLAH_CUACA]  = { -5, 0, 5, 0, 10, 5 };
@@ -120,7 +120,7 @@ int pakaiRamuan(Player *p, int combat) {
     switch (i) {
     case RAMUAN_HEAL:
         n = 20 + 5 * tierJalur(p, JALUR_AKAR);
-        ubahStat(p, STAT_KESEHATAN, n); printf("Aku meneguknya. Kesehatan +%d.\n", n); break;
+        ubahStat(p, STAT_KESEHATAN, n); printf("Aku meneguknya. Kesehatanku +%d.\n", n); break;
     case RAMUAN_DMG:
         p->buffDmg = 1; printf("Aku meneguknya. Seranganku menguat selama pertarungan ini.\n"); break;
     case RAMUAN_KARMA:
@@ -178,6 +178,10 @@ int dendaMentalTahunan(const Player *p) { return tierJalur(p, JALUR_PEDANG) >= 2
 int dendaPulih(const Player *p) { return (tierJalur(p, JALUR_KERTAS) >= 2) + (tierJalur(p, JALUR_TAMBANG) >= 2); }   /* Tambang: paru-paru berdebu */
 int dendaBiayaHidup(const Player *p) { return tierJalur(p, JALUR_LANGKAH) >= 2; }
 
-/* Jalur Tambang: harga jual ore 80% harga toko, +5% per tingkat 1 dan 3. Tingkat 2: +1 ore tiap aksi menambang. */
-int persenJualOre(const Player *p) { return 80 + 5 * (tierJalur(p, JALUR_TAMBANG) >= 1) + 5 * (tierJalur(p, JALUR_TAMBANG) >= 3); }
+/* Persentase harga beli (harga toko saat itu) yang dibayar toko saat pemain menjual barang: 50%.
+ * Bila syarat diskon karma (reputasi baik) terpenuhi, naik jadi 80%: persentase ini dari harga beli yang SUDAH
+ * didiskon, jadi 70% saja malah membayar lebih sedikit daripada pemain tanpa reputasi (0,7 x 0,7 < 0,5). */
+int persenJualDasar(const Player *p) { return 50 + (p->karma > KARMA_DISKON ? 30 : 0); }
+/* Khusus ore: jalur Tambang menambah +5% di tingkat 1 dan +5% di tingkat 3 (maks 90%, tetap di bawah harga beli). Tingkat 2: +1 ore tiap aksi menambang. */
+int persenJualOre(const Player *p) { return persenJualDasar(p) + 5 * (tierJalur(p, JALUR_TAMBANG) >= 1) + 5 * (tierJalur(p, JALUR_TAMBANG) >= 3); }
 int bonusOreTambang(const Player *p) { return tierJalur(p, JALUR_TAMBANG) >= 2; }

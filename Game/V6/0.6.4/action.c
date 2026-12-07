@@ -335,7 +335,7 @@ int jalankanAksiKerja(Player *p) {
             printOpsi(m + 1, "melihat pilihan aksi lainnya.", "Energi 2 - Mengganti daftar dengan aksi lain yang tersedia hari ini. Tenaga terpakai walau tak ada aksi yang dijalankan.");
             m++;
         }
-        pk[m] = PK_TOKO;  printOpsi(m + 1, "mampir ke toko.", "Beli ramuan, bahan, dan membership. Tidak memakai energi."); m++;
+        pk[m] = PK_TOKO;  printOpsi(m + 1, "mampir ke toko.", "Beli/jual ramuan, bahan, dan membership. Tidak memakai energi."); m++;
         pk[m] = PK_TEMPA; printOpsi(m + 1, "mampir ke bengkel pandai besi.", "Rakit dan tingkatkan perlengkapan. Tidak memakai energi."); m++;
         if (p->umur >= UMUR_TAMBANG_MIN && p->umur <= UMUR_TAMBANG_MAKS) {
             pk[m] = PK_TAMBANG;

@@ -117,7 +117,8 @@ int dendaPulih(const Player *p);               /* Kertas: -1 pemulihan tahunan *
 int dendaBiayaHidup(const Player *p);          /* Langkah: +1 biaya hidup */
 
 /* Keuntungan jalur Tambang */
-int persenJualOre(const Player *p);            /* % harga toko yang dibayar saat menjual ore (maks 90) */
+int persenJualDasar(const Player *p);          /* % harga beli yang dibayar toko saat pemain menjual: 50, atau 80 bila reputasi (karma) baik */
+int persenJualOre(const Player *p);            /* khusus ore: dasar + bonus jalur Tambang (maks 90) */
 int bonusOreTambang(const Player *p);          /* ore tambahan per aksi menambang (tingkat 2+) */
 
 void setFlag(Player *p, int flag);

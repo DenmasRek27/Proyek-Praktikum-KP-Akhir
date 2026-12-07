@@ -5,7 +5,7 @@ TopLine=1
 LeftChar=1
 [Editors]
 Order=49,25,37
-Focused=49
+Focused=37
 [Editor_25]
 CursorCol=1
 CursorRow=1

@@ -10,7 +10,8 @@ int diskonTotal(const Player *p);       /* % total (maks 60) */
 int kenaikanHarga(const Player *p);     /* % kenaikan dari karma buruk + cuaca */
 void bukaToko(Player *p);
 void bukaPandaiBesi(Player *p);
-int hargaJualOre(const Player *p, int ore);   /* harga jual 1 ore: sedikit di bawah harga toko saat ini */
+int hargaJualOre(const Player *p, int ore);   /* harga jual 1 ore */
+int hargaJualRamuan(const Player *p, int ramuan);   /* harga jual 1 ramuan */
 
 /* Tambang: satu aksi hub "pergi ke tambang"; di dalamnya 3 cara mencari ore. */
 #define UMUR_TAMBANG_MIN 16

@@ -45,8 +45,8 @@ static const char *JUDUL_JALUR[JUMLAH_JALUR] = {
 
 const char *teksEnding(Ending e) {
     switch (e) {
-    case ENDING_GAGAL_KESEHATAN: return "Tubuhku kolaps oleh luka dan penyakit. Aku tak bangun lagi.";
-    case ENDING_GAGAL_MENTAL:    return "Pikiranku runtuh. Orang desa melihatku mengigau di hutan.";
+    case ENDING_GAGAL_KESEHATAN: return "Tubuhku sudah lemah oleh luka dan penyakit. Aku tak bangun lagi.";
+    case ENDING_GAGAL_MENTAL:    return "Pemikiranku kacau. Orang desa melihatku mengigau di hutan.";
     case ENDING_BURONAN:         return "Namaku ditakuti di seluruh tanah perbatasan. Aku hidup sampai tua, tapi tak satu pun pintu kubuka tanpa menoleh ke belakang.";
     case ENDING_MANDIRI:         return "Aku bertahan sendiri, dengan tubuh, pikiran, dan harta yang terjaga. Tak ada yang berutang padaku, dan aku tak berutang pada siapa pun.";
     case ENDING_KOMUNITAS:       return "Aku menemukan tempat di tengah komunitas. Orang-orang menyapaku dengan namaku, dan itu terasa lebih berharga daripada apa pun yang bisa kutimbun.";

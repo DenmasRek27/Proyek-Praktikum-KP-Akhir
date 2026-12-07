@@ -46,37 +46,48 @@ static int bayar(Player *p, int harga) {
     return 1;
 }
 
-/* Harga jual 1 ore = harga toko saat ini (sudah termasuk cuaca/karma/diskon) x persenJualOre (80-90%). Selalu lebih murah dari membeli. */
-int hargaJualOre(const Player *p, int ore) {
-    long h = (long)hargaToko(p, HARGA_BAHAN[ore]) * persenJualOre(p) / 100;
+/* Harga jual = harga BELI toko saat itu (sudah termasuk cuaca, karma, diskon jalur) x persen jual (50%, 70% bila reputasi baik).
+ * Selalu di bawah harga beli di toko yang sama, jadi tidak ada untung dari bolak-balik. */
+static int jualDari(const Player *p, int hargaBeli, int persen) {
+    long h = (long)hargaToko(p, hargaBeli) * persen / 100;
     return h < 1 ? 1 : (int)h;
 }
+int hargaJualOre(const Player *p, int ore) { return jualDari(p, HARGA_BAHAN[ore], persenJualOre(p)); }
+int hargaJualRamuan(const Player *p, int ramuan) { return jualDari(p, HARGA_RAMUAN[ramuan], persenJualDasar(p)); }
 
-/* Hanya di toko. Pedagang keliling tidak menerima penjualan (tetap memberi diskon saat membeli). */
-static void jualOre(Player *p) {
-    int i, n, jml, maks;
-    if (g_diskonKeliling) { printf("Pedagang keliling hanya menjual, ia tidak membeli ore.\n"); return; }
+/* Barang yang bisa dijual: indeks 0..JUMLAH_RAMUAN-1 = ramuan, sisanya = ore. */
+#define JUMLAH_JUAL (JUMLAH_RAMUAN + JUMLAH_EQ)
+static const char *namaJual(int k) { return k < JUMLAH_RAMUAN ? NAMA_RAMUAN[k] : NAMA_BAHAN[k - JUMLAH_RAMUAN]; }
+static int punyaJual(const Player *p, int k) { return k < JUMLAH_RAMUAN ? p->ramuan[k] : p->bahan[k - JUMLAH_RAMUAN]; }
+static int hargaJual(const Player *p, int k) { return k < JUMLAH_RAMUAN ? hargaJualRamuan(p, k) : hargaJualOre(p, k - JUMLAH_RAMUAN); }
+static void kurangiJual(Player *p, int k, int n) { if (k < JUMLAH_RAMUAN) p->ramuan[k] -= n; else p->bahan[k - JUMLAH_RAMUAN] -= n; }
+
+/* Hanya di toko. Pedagang keliling tidak menerima penjualan (ia hanya menjual, dengan diskon). */
+static void jualBarang(Player *p) {
+    int k, n, jml, maks;
+    if (g_diskonKeliling) { printf("Pedagang keliling hanya menjual, ia tidak membeli ramuan maupun ore.\n"); return; }
     while (1) {
-        printf("\n[Jual Ore] Emas: %d/%d (batas dompet)\n", p->stat[STAT_KEKAYAAN], STAT_MAX);
-        for (i = 0; i < JUMLAH_EQ; i++)
-            printf("%d. %s (punya %d) - %d g per buah\n", i + 1, NAMA_BAHAN[i], p->bahan[i], hargaJualOre(p, i));
-        printf("%d. Selesai\n", JUMLAH_EQ + 1);
-        n = bacaAngka(1, JUMLAH_EQ + 1);
-        if (n > JUMLAH_EQ) return;
-        i = n - 1;
-        if (p->bahan[i] <= 0) { printf("Aku tidak punya %s.\n", NAMA_BAHAN[i]); continue; }
-        maks = (STAT_MAX - p->stat[STAT_KEKAYAAN]) / hargaJualOre(p, i);     /* dompet tidak boleh melebihi batas */
+        printf("\n[Jual Barang] Emas: %d/%d (batas dompet) | Dibayar %d%% dari harga beli (ore %d%%)\n", p->stat[STAT_KEKAYAAN], STAT_MAX,
+               persenJualDasar(p), persenJualOre(p));
+        for (k = 0; k < JUMLAH_JUAL; k++)
+            printf("%d. %s (punya %d) - %d g per buah\n", k + 1, namaJual(k), punyaJual(p, k), hargaJual(p, k));
+        printf("%d. Selesai\n", JUMLAH_JUAL + 1);
+        n = bacaAngka(1, JUMLAH_JUAL + 1);
+        if (n > JUMLAH_JUAL) return;
+        k = n - 1;
+        if (punyaJual(p, k) <= 0) { printf("Aku tidak punya %s.\n", namaJual(k)); continue; }
+        maks = (STAT_MAX - p->stat[STAT_KEKAYAAN]) / hargaJual(p, k);     /* dompet tidak boleh melebihi batas */
         if (maks <= 0) { printf("Dompetku sudah penuh, emas tidak akan muat.\n"); continue; }
-        printf("1. Jual 1\n2. Jual semua yang muat (maks %d)\n3. Batal\n", maks < p->bahan[i] ? maks : p->bahan[i]);
+        printf("1. Jual 1\n2. Jual semua yang muat (maks %d)\n3. Batal\n", maks < punyaJual(p, k) ? maks : punyaJual(p, k));
         n = bacaAngka(1, 3);
         if (n == 3) continue;
-        jml = n == 1 ? 1 : p->bahan[i];
-        if (jml > p->bahan[i]) jml = p->bahan[i];
+        jml = n == 1 ? 1 : punyaJual(p, k);
+        if (jml > punyaJual(p, k)) jml = punyaJual(p, k);
         if (jml > maks) jml = maks;
-        p->bahan[i] -= jml;
-        ubahStat(p, STAT_KEKAYAAN, jml * hargaJualOre(p, i));
-        printf("Aku menjual %d %s dan menerima %d emas.\n", jml, NAMA_BAHAN[i], jml * hargaJualOre(p, i));
-        catat("Aku menjual %d %s di toko.", jml, NAMA_BAHAN[i]);
+        kurangiJual(p, k, jml);
+        ubahStat(p, STAT_KEKAYAAN, jml * hargaJual(p, k));
+        printf("Aku menjual %d %s dan menerima %d emas.\n", jml, namaJual(k), jml * hargaJual(p, k));
+        catat("Aku menjual %d %s di toko.", jml, namaJual(k));
     }
 }
 
@@ -95,12 +106,12 @@ void bukaToko(Player *p) {
                p->bonusEnergi ? " [dimiliki]" : "");
         printf("%d. Tas Besar (muat %d ramuan) - %d g%s\n", MENU_TAS, RAMUAN_KAP_TAS, hargaToko(p, HARGA_TAS),
                punyaFlag(p, FLG_TAS) ? " [dimiliki]" : "");
-        if (g_diskonKeliling) printf("%d. Jual ore [pedagang keliling tidak membeli ore]\n", MENU_JUAL);
-        else printf("%d. Jual ore (dibayar %d%% dari harga toko)\n", MENU_JUAL, persenJualOre(p));
+        if (g_diskonKeliling) printf("%d. Jual ramuan/ore [pedagang keliling tidak membeli]\n", MENU_JUAL);
+        else printf("%d. Jual ramuan/ore (dibayar %d%% dari harga beli, ore %d%%)\n", MENU_JUAL, persenJualDasar(p), persenJualOre(p));
         printf("%d. Keluar\n", MENU_KELUAR);
         n = bacaAngka(1, MENU_KELUAR);
         if (n == MENU_KELUAR) return;
-        if (n == MENU_JUAL) { jualOre(p); continue; }
+        if (n == MENU_JUAL) { jualBarang(p); continue; }
         if (n == MENU_TAS) {
             if (punyaFlag(p, FLG_TAS)) printf("Aku sudah punya tas besar.\n");
             else if (bayar(p, hargaToko(p, HARGA_TAS))) { setFlag(p, FLG_TAS); printf("Aku membeli tas besar. Kini muat %d ramuan.\n", RAMUAN_KAP_TAS); catat("Aku membeli tas besar. Kini muat %d ramuan.", RAMUAN_KAP_TAS); }

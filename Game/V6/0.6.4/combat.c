@@ -33,7 +33,7 @@ static const char *DESK_JURUS[JUMLAH_JURUS] = { "standar", "1.4x, berdarah", "ta
     "keras, kritis jika diamati", "meracuni 3 giliran", "serap nyawa, Mental -4" };
 static const int CD_JURUS[JUMLAH_JURUS] = { 0, 2, 2, 3, 2, 3, 2 };
 
-static const char *NAMA_MUSUH[3] = { "Serigala Lapar", "Bandit Jalanan", "Beruang Hutan" };
+static const char *NAMA_MUSUH[3] = { "Serigala Lapar", "Bandit", "Beruang Hutan" };
 static const char *NAMA_BOSS[4] = { "Alfa Serigala", "Kepala Bandit", "Naga Perbatasan", "Duskit the Fallen Knight" };
 static const int HP_BOSS[4] = { 70, 130, 200, 230 };
 static const int KEKUATAN_BOSS[4] = { 6, 9, 13, 12 };
