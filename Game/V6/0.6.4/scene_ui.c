@@ -334,7 +334,7 @@ int title_update(const Input *in, float dt) {
 }
 
 void title_draw(void) {
-    static const char *items[3] = {"Permainan Baru", "Kontrol", "Keluar"};
+    static const char *items[3] = {"Permainan Baru", "Info Kontrol", "Keluar (Tutup Aplikasi)"};
     int i;
     draw_bg(BG_TITLE);
     draw_clouds(BG_TITLE, tt, 1.0f);
@@ -362,6 +362,6 @@ void title_draw(void) {
             }
         }
     }
-    ui_text_center("Panah/WASD: pilih    Enter/Z: konfirmasi    F11: layar penuh", VW / 2, 344, ui_fs(), C_DIM);
+    ui_text_center("Panah/WASD: pilih		Enter/Z: konfirmasi		F11: layar penuh		0.6.4 Devbuild", VW / 2, 344, ui_fs(), C_DIM);
     if (tfade > 0) DrawRectangle(0, 0, VW, VH, Fade(BLACK, tfade));
 }

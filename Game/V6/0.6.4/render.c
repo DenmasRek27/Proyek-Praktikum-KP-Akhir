@@ -34,7 +34,7 @@ void render_end(void) {
 }
 
 static void draw_pause(int sel) {
-    static const char *items[4] = {"Lanjutkan", "Jurnal Perjalanan", "Menu Utama", "Keluar ke Desktop"};
+    static const char *items[4] = {"Lanjutkan", "Jurnal Perjalanan", "Kembali ke Menu Utama", "Keluar dan tutup aplikasi"};
     int i;
     DrawRectangle(0, 0, VW, VH, Fade(BLACK, 0.6f));
     ui_panel(200, 100, 240, 144);

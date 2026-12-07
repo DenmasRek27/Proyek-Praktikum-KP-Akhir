@@ -1,4 +1,4 @@
-# Project: SO 0.6.4
+# Project: SO
 # Makefile created by Dev-C++ 5.11
 
 CPP      = g++.exe
@@ -9,7 +9,7 @@ LINKOBJ  = ../action.o ../aksi_acak.o ../aksi_akar.o ../aksi_kantong.o ../aksi_k
 LIBS     = -L"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib" -static-libstdc++ -static-libgcc -mwindows -lraylib -lopengl32 -lgdi32 -lwinmm -lpthread
 INCS     = -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/include" -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib/gcc/x86_64-w64-mingw32/16.2.0/include"
 CXXINCS  = -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/include" -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib/gcc/x86_64-w64-mingw32/16.2.0/include" -I"C:/Users/DENA/OneDrive/Desktop/w64devkit/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++"
-BIN      = "SO 0.6.1.exe"
+BIN      = SO.exe
 CXXFLAGS = $(CXXINCS) 
 CFLAGS   = $(INCS) -std=c99 -DGFX
 RM       = rm.exe -f
